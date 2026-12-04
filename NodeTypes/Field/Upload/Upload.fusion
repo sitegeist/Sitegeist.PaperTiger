@@ -14,7 +14,7 @@ prototype(Sitegeist.PaperTiger:Field.Upload) < prototype(Neos.Neos:ContentCompon
 
             <Neos.Fusion:Fragment @if={!field.isMultiple()}
                                   @if={Type.instance(field.getCurrentValue(), 'Sitegeist\FusionForm\Upload\Domain\CachedUploadedFile')}>
-                {field.currentValue.clientFilename} ({field.currentValue.clientMediaType} / {field.currentValue.size})
+                {String.htmlSpecialChars(field.currentValue.clientFilename)} ({String.htmlSpecialChars(field.currentValue.clientMediaType)} / {field.currentValue.size})
                 <br/>
             </Neos.Fusion:Fragment>
 
@@ -22,7 +22,7 @@ prototype(Sitegeist.PaperTiger:Field.Upload) < prototype(Neos.Neos:ContentCompon
                               itemName="item">
                 <Neos.Fusion:Fragment
                     @if.has={Type.instance(item, 'Sitegeist\FusionForm\Upload\Domain\CachedUploadedFile')}>
-                    {item.clientFilename} ({item.clientMediaType} / {item.size}) <br/>
+                    {String.htmlSpecialChars(item.clientFilename)} ({String.htmlSpecialChars(item.clientMediaType)} / {item.size}) <br/>
                 </Neos.Fusion:Fragment>
             </Neos.Fusion:Loop>
 
